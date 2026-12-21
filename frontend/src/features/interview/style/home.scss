@@ -865,3 +865,40 @@ html {
     scroll-behavior: auto;
   }
 }
+
+.top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 0;
+}
+
+.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: inherit;
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+
+  &:hover {
+    color: #ff2d78;
+    border-color: #ff2d78;
+    background: rgba(255, 45, 120, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #ff2d78;
+    outline-offset: 2px;
+  }
+}

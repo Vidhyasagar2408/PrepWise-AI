@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useInterview } from "../hooks/useInterview";
 import "../style/home.scss";
 import { useNavigate } from "react-router";
+import { useAuth } from "../../auth/hooks/useAuth";
 const Home = () => {
   const { loading, generateReport, reports = [] } = useInterview();
   console.log("Reports received in Home:", reports);
@@ -11,6 +12,13 @@ const Home = () => {
   const resumeInputRef = useRef();
 
   const navigate = useNavigate();
+
+  const { handleLogout } = useAuth();
+
+  const handleDashboardLogout = async () => {
+    await handleLogout();
+    navigate("/login");
+  };
 
   const handleGenerateReport = async () => {
     const resumeFile = resumeInputRef.current.files[0];
@@ -34,6 +42,30 @@ const Home = () => {
     <main className="home">
       <div className="home-container">
         {/* Header */}
+        <div className="top-bar">
+          <button
+            type="button"
+            className="logout-btn"
+            onClick={handleDashboardLogout}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+            Log out
+          </button>
+        </div>
         <header className="home-header">
           <h1>
             Create Your Custom <span>Interview Plan</span>

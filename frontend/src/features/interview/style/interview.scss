@@ -142,13 +142,20 @@ html {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  height: calc(
-    100vh - 3rem
-  ); // fills the screen so the button can sit at the bottom
+  height: calc(100vh - 3rem);
 
-  // Last item in the nav (the Download Resume button) goes to the bottom
-  > :last-child:not(:first-child) {
-    margin-top: auto;
+  .back-dashboard {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #fff;
+    }
   }
 
   @include narrow {
@@ -156,10 +163,6 @@ html {
     width: 100%;
     height: auto;
     padding: 1.25rem 1rem;
-
-    > :last-child:not(:first-child) {
-      margin-top: 1rem;
-    }
   }
 
   &__label {
@@ -668,7 +671,13 @@ $text: #f3f5f9;
 $text-muted: #8b94a7;
 $accent: #ff2d78;
 
-$font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$font-body:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  Roboto,
+  sans-serif;
 
 .loading-screen {
   min-height: 100vh;
