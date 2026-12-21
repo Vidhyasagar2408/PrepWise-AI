@@ -111,7 +111,7 @@ async function generateResumePdfController(req, res) {
   });
   res.set({
     "Content-Type": "application/pdf",
-    "Content-Description": `attachment; filename=resume_${interviewReportId}.pdf`,
+    "Content-Disposition": `attachment; filename=resume_${interviewReportId}.pdf`,
   });
   res.send(pdfBuffer);
 }

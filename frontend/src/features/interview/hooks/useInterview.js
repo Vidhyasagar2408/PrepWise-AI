@@ -76,6 +76,8 @@ export const useInterview = () => {
       link.setAttribute("download", `resume_${interviewReportId}.pdf`);
       document.body.appendChild(link);
       link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
       return response;
     } catch (error) {
       console.error("Error generating resume PDF:", error);
