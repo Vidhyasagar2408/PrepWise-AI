@@ -1,0 +1,19 @@
+STAR explanation
+
+Situation:  
+Many job seekers prepare for interviews with generic questions that don’t account for the specific role or their own experience. I built an AI-powered interview preparation app to make that preparation more tailored.
+
+Task: 
+My goal was to let a user provide a job description and either upload a resume or enter a short self-description, then receive a personalized plan they could revisit later.
+
+Action:  
+I built the frontend with React and the backend with Node.js and Express. The backend extracts text from uploaded PDF resumes, combines it with the user’s description and the job posting, and sends that information to Google Gemini. I used a structured response schema and Zod validation so the generated report has consistent fields: a match score, technical and behavioral questions with suggested answers, skill gaps, and a five-day preparation plan. I also added registration and login with password hashing, JWTs in HTTP-only cookies, and user-specific report storage in MongoDB. Users can browse their saved reports and open each report’s details.
+
+Result:  
+The app turns a resume and job posting into an organized, role-specific interview preparation report that users can access again from their dashboard. It brings question practice, skill-gap review, and a preparation roadmap together in one place.
+
+Short spoken version
+
+“I built an AI-powered interview preparation app that creates role-specific practice plans from a candidate’s resume and a job description. I developed it with React, Node.js, Express, MongoDB, and Google Gemini. The backend extracts text from PDF resumes, sends the candidate and job details to Gemini, validates the structured response, and saves the resulting report. Each report includes a match score, technical and behavioral questions with suggested answers, skill gaps, and a five-day preparation plan. I also implemented authentication with hashed passwords and JWTs stored in HTTP-only cookies. The result is a dashboard where users can generate and revisit tailored interview plans.”
+
+Keep the result focused on features you implemented. If an interviewer asks about impact, mention measured user or performance outcomes only if you have actually collected them.
